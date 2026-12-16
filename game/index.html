@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Twinlight — a hand-drawn spot-the-difference stroll through four little worlds. Two pictures, a handful of tiny differences, a ticking clock.">
+<title>Twinlight — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 44 44%27%3E%3Crect x=%273%27 y=%276%27 width=%2723%27 height=%2732%27 rx=%277%27 fill=%27%23FFC857%27/%3E%3Crect x=%2718%27 y=%276%27 width=%2723%27 height=%2732%27 rx=%277%27 fill=%27%234FD1A5%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app" data-screen="title">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+          <rect x="3" y="6" width="23" height="32" rx="7" fill="#FFC857"/>
+          <rect x="18" y="6" width="23" height="32" rx="7" fill="#4FD1A5" fill-opacity="0.88"/>
+          <circle cx="11.5" cy="15" r="2.4" fill="#0B1322" fill-opacity="0.75"/>
+          <circle cx="27" cy="15" r="2.4" fill="#0B1322" fill-opacity="0.75"/>
+          <path d="M9 26c2.2 3 5 3 7.2 0" stroke="#0B1322" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M25 24.5l2.6 2.6 4.4-5" stroke="#0B1322" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">TWINLIGHT</span>
+        <span class="brand-sub">Spot the Difference</span>
+      </span>
+    </div>
+
+    <div class="chapter-chip" id="chapterChip">
+      <span class="chapter-num" id="chapterNum">Chapter 1 / 4</span>
+      <span class="chapter-sep" aria-hidden="true"></span>
+      <span class="chapter-title" id="chapterTitle">Sunrise Bakery</span>
+    </div>
+
+    <div class="top-actions">
+      <div class="score-chip" title="Score">
+        <span class="chip-label">SCORE</span>
+        <span class="chip-value" id="scoreValue">0</span>
+      </div>
+      <button class="btn btn-hint" id="hintBtn" type="button" title="Reveal where one difference hides (costs 5 seconds)">
+        <kbd>H</kbd><span>Hint</span><span class="hint-count" id="hintCount">3</span>
+      </button>
+      <button class="btn btn-icon" id="soundBtn" type="button" aria-pressed="true" aria-label="Mute sound" title="Sound (M)">&#128266;</button>
+      <button class="btn btn-icon" id="pauseBtn" type="button" aria-label="Pause" title="Pause (P)">&#10074;&#10074;</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Time and progress">
+    <div class="timer-block" id="timerBlock">
+      <div class="timer-head">
+        <span class="hud-label">TIME LEFT</span>
+        <span class="timer-value" id="timerValue">1:30</span>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+    </div>
+    <div class="remain-block" id="remainBlock">
+      <div class="remain-counter">
+        <span id="remainNum">5</span>
+        <span class="remain-word" id="remainWord">LEFT</span>
+      </div>
+      <div class="pips" id="pips" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="stage">
+    <figure class="panel" id="panelLeft" data-side="left">
+      <canvas id="canvasLeft" width="1200" height="900" aria-label="Picture A: the original scene"></canvas>
+      <figcaption class="panel-tag"><span>A</span>Original</figcaption>
+    </figure>
+    <figure class="panel" id="panelRight" data-side="right">
+      <canvas id="canvasRight" width="1200" height="900" aria-label="Picture B: the mirror scene with differences"></canvas>
+      <figcaption class="panel-tag"><span>B</span>Mirror</figcaption>
+    </figure>
+  </main>
+
+  <footer class="bottombar">
+    <div class="hint-keys">
+      <span><kbd>Click</kbd> a difference in either picture</span>
+      <i class="dot">&middot;</i>
+      <span><kbd>H</kbd> hint</span>
+      <i class="dot">&middot;</i>
+      <span><kbd>P</kbd> pause</span>
+      <i class="dot">&middot;</i>
+      <span><kbd>R</kbd> retry</span>
+    </div>
+    <div class="chapter-dots" id="chapterDots" aria-label="Chapter progress"></div>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
